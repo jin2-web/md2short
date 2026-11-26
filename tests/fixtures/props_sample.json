@@ -1,0 +1,59 @@
+{
+  "title": "뱃살 로그아웃 2편: 물과 간식 루틴",
+  "audioSrc": "jobs/sf_20261126_abcdef/narration.mp3",
+  "logoSrc": "jobs/sf_20261126_abcdef/logo.png",
+  "durationInFrames": 963,
+  "openingFrames": 45,
+  "cuts": [
+    {
+      "index": 1,
+      "startFrame": 0,
+      "endFrame": 156,
+      "captionStartFrame": 45,
+      "caption": "자막 1",
+      "imageSrc": "jobs/sf_20261126_abcdef/cut_01.png"
+    },
+    {
+      "index": 2,
+      "startFrame": 156,
+      "endFrame": 354,
+      "captionStartFrame": 156,
+      "caption": "자막 2",
+      "imageSrc": "jobs/sf_20261126_abcdef/cut_02.png"
+    },
+    {
+      "index": 3,
+      "startFrame": 354,
+      "endFrame": 540,
+      "captionStartFrame": 354,
+      "caption": "자막 3",
+      "imageSrc": "jobs/sf_20261126_abcdef/cut_03.png"
+    },
+    {
+      "index": 4,
+      "startFrame": 540,
+      "endFrame": 765,
+      "captionStartFrame": 540,
+      "caption": "자막 4",
+      "imageSrc": "jobs/sf_20261126_abcdef/cut_04.png"
+    },
+    {
+      "index": 5,
+      "startFrame": 765,
+      "endFrame": 963,
+      "captionStartFrame": 765,
+      "caption": "자막 5",
+      "imageSrc": "jobs/sf_20261126_abcdef/cut_05.png"
+    }
+  ],
+  "theme": {
+    "background": "#FFF4EC",
+    "panel": "#FFFFFF",
+    "accent": "#7BC67E",
+    "headerBg": "#FFE3D3",
+    "captionBg": "#FFFFFF",
+    "captionText": "#3B3B3B",
+    "highlight": "#FF8A65",
+    "fontFamily": "Jua"
+  }
+}

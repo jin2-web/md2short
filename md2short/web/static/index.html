@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MD2Short 숏폼 만들기</title>
+<style>
+  :root {
+    --bg: #FFF4EC; --panel: #FFFFFF; --ink: #3B3B3B; --muted: #8A7F78;
+    --accent: #7BC67E; --accent-ink: #2F6B33; --peach: #FFE3D3; --coral: #FF8A65;
+    --line: #F1E2D8; --danger: #D9534F; --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; line-height: 1.5; }
+  header { background: var(--peach); padding: 20px 16px; border-bottom-left-radius: 28px; border-bottom-right-radius: 28px; }
+  header .wrap { display: flex; align-items: center; gap: 14px; }
+  header img { width: 56px; height: 56px; border-radius: 50%; border: 4px solid #fff; object-fit: cover; }
+  header h1 { margin: 0; font-size: 22px; }
+  header p { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+  .wrap { max-width: 880px; margin: 0 auto; }
+  main { padding: 20px 16px 60px; }
+  .card { background: var(--panel); border-radius: var(--radius); padding: 20px; margin-bottom: 18px;
+    box-shadow: 0 6px 20px rgba(0,0,0,.05); border: 1px solid var(--line); }
+  .card h2 { margin: 0 0 12px; font-size: 18px; }
+  label { display: block; font-size: 14px; font-weight: 600; margin: 10px 0 4px; }
+  label small { font-weight: 400; color: var(--muted); }
+  input[type=text], textarea, select { width: 100%; padding: 10px 12px; border: 1.5px solid var(--line);
+    border-radius: 12px; font: inherit; background: #FFFCFA; color: var(--ink); }
+  textarea { min-height: 64px; resize: vertical; }
+  input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; }
+  .row > * { flex: 1 1 200px; }
+  .cut { border: 1.5px dashed var(--line); border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; background: #FFFDFB; }
+  .cut-head { display: flex; justify-content: space-between; align-items: center; }
+  .cut-head strong { color: var(--accent-ink); }
+  .count { font-size: 12px; color: var(--muted); text-align: right; }
+  button { font: inherit; border: none; border-radius: 12px; padding: 10px 16px; cursor: pointer; font-weight: 600; }
+  .primary { background: var(--accent); color: #fff; font-size: 17px; padding: 14px 20px; width: 100%; }
+  .primary:disabled { background: #BFD9C0; cursor: not-allowed; }
+  .ghost { background: var(--peach); color: var(--ink); }
+  .link { background: none; color: var(--danger); padding: 4px 8px; }
+  .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+  .error { color: var(--danger); font-size: 14px; margin-top: 8px; white-space: pre-wrap; }
+  .bar { height: 14px; background: var(--line); border-radius: 999px; overflow: hidden; }
+  .bar > div { height: 100%; background: linear-gradient(90deg, var(--accent), var(--coral)); width: 0; transition: width .4s; }
+  .stage { display: flex; justify-content: space-between; margin: 10px 0 6px; font-weight: 600; }
+  .log { font-size: 13px; color: var(--muted); max-height: 160px; overflow: auto; background: #FFFCFA;
+    border-radius: 10px; padding: 8px 10px; margin-top: 10px; }
+  .thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; margin-top: 12px; }
+  .thumbs figure { margin: 0; background: #FFFCFA; border-radius: 12px; padding: 6px; border: 1px solid var(--line); }
+  .thumbs img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 8px; display: block; }
+  .thumbs figcaption { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .result { display: grid; grid-template-columns: minmax(0, 300px) 1fr; gap: 18px; align-items: start; }
+  video { width: 100%; border-radius: 14px; background: #000; aspect-ratio: 9/16; }
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+  .ok { background: #E3F4E4; color: var(--accent-ink); } .bad { background: #FDE6E4; color: var(--danger); }
+  ul.qc { padding-left: 18px; margin: 8px 0; font-size: 14px; }
+  .history a { color: var(--accent-ink); }
+  .hidden { display: none; }
+  @media (max-width: 640px) { .result { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <img src="/api/images/00-로고.png" alt="">
+    <div>
+      <h1>MD2Short 숏폼 만들기</h1>
+      <p>컷 대본을 입력하면 이미지·음성·자막을 자동으로 만들어 9:16 영상으로 렌더링해요.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <form id="form" class="card" novalidate>
+    <h2>1. 대본 입력</h2>
+    <div class="row">
+      <div>
+        <label for="title">영상 제목 <small>(상단·오프닝에 표시, 60자 이내)</small></label>
+        <input id="title" type="text" maxlength="60" placeholder="예: 뱃살 로그아웃 2편: 물과 간식 루틴" required>
+      </div>
+      <div style="flex:0 1 160px">
+        <label for="speed">음성 속도</label>
+        <select id="speed">
+          <option value="0.9">느리게 (0.9)</option>
+          <option value="1.0" selected>보통 (1.0)</option>
+          <option value="1.1">빠르게 (1.1)</option>
+        </select>
+      </div>
+    </div>
+
+    <label style="margin-top:16px">컷 <small>(1~10개. 나레이션은 음성으로 읽고, 자막은 화면 하단에 한 줄로 표시돼요)</small></label>
+    <div id="cuts"></div>
+    <div class="toolbar">
+      <button type="button" class="ghost" id="addCut">+ 컷 추가</button>
+      <button type="button" class="ghost" id="loadSample">예시 대본 불러오기</button>
+    </div>
+    <div id="formError" class="error"></div>
+    <div style="margin-top:16px"><button id="submit" class="primary" type="submit">영상 만들기</button></div>
+    <p class="count">이미지는 무료 생성 서비스를 써서 한도 초과 시 재시도해요. 컷당 수십 초가 걸릴 수 있어요.</p>
+  </form>
+
+  <section id="progressCard" class="card hidden" aria-live="polite">
+    <h2>2. 진행 상황</h2>
+    <div class="stage"><span id="stageLabel">대기 중</span><span id="pct">0%</span></div>
+    <div class="bar"><div id="bar"></div></div>
+    <div id="thumbs" class="thumbs"></div>
+    <div id="log" class="log"></div>
+    <div id="jobError" class="error"></div>
+  </section>
+
+  <section id="resultCard" class="card hidden">
+    <h2>3. 완성 영상</h2>
+    <div class="result">
+      <video id="video" controls playsinline></video>
+      <div>
+        <p><span id="qcBadge" class="badge"></span> <span id="jobId" class="count"></span></p>
+        <ul id="qcList" class="qc"></ul>
+        <p id="cost" class="count" style="text-align:left"></p>
+        <div class="toolbar">
+          <a id="download" class="ghost" style="text-decoration:none;padding:10px 16px;border-radius:12px;background:var(--peach);color:var(--ink);font-weight:600" href="#">MP4 다운로드</a>
+          <button type="button" class="ghost" id="again">새 영상 만들기</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card history">
+    <h2>최근 작업</h2>
+    <div id="history" class="count" style="text-align:left">아직 없어요.</div>
+  </section>
+</main>
+
+<template id="cutTpl">
+  <div class="cut">
+    <div class="cut-head"><strong class="num"></strong><button type="button" class="link remove">삭제</button></div>
+    <label>나레이션 <small>(음성으로 읽을 문장, 300자 이내)</small></label>
+    <textarea class="narration" maxlength="300" placeholder="예: 식사 30분 전에 물 한 잔! 포만감은 올라가고 과식은 줄어듭니다."></textarea>
+    <div class="row">
+      <div>
+        <label>자막 <small>(화면 한 줄, 60자 이내)</small></label>
+        <input class="caption" type="text" maxlength="60" placeholder="예: 식사 30분 전 물 한 잔, 과식 컷!">
+      </div>
+      <div>
+        <label>이미지 설명 <small>(선택 — 비우면 자막·나레이션으로 자동 생성)</small></label>
+        <input class="hint" type="text" maxlength="200" placeholder="예: 물컵을 든 소녀가 식탁 앞에서 웃는 모습">
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+(() => {
+  const SAMPLE = {
+    title: "뱃살 로그아웃 2편: 물과 간식 루틴",
+    cuts: [
+      ["배고픈 게 아니라 목마른 거라고요? 뱃살 로그아웃 2편, 물과 간식 루틴 시작합니다!", "목마름을 배고픔으로 착각하지 마요!"],
+      ["식사 30분 전에 물 한 잔! 포만감은 올라가고 과식은 자연스럽게 줄어듭니다.", "식사 30분 전 물 한 잔, 과식 컷!"],
+      ["오후만 되면 당기는 달콤한 간식, 과자 대신 사과나 방울토마토로 바꿔보세요.", "과자 대신 사과·방울토마토 어때요?"],
+      ["야식 생각나는 밤에는 스마트폰 끄고 일찍 눕기! 잠만 잘 자도 식욕 호르몬이 안정돼요.", "일찍 자면 식욕 호르몬도 굿!"],
+      ["거창한 작심삼일 대신 작은 습관 하나부터! 오늘도 뱃살 로그아웃 성공해 볼까요?", "작은 습관이 뱃살 로그아웃을 만든다"],
+    ],
+  };
+  const $ = (id) => document.getElementById(id);
+  const cutsEl = $("cuts");
+  const tpl = $("cutTpl");
+  let pollTimer = null;
+
+  function renumber() {
+    [...cutsEl.children].forEach((el, i) => { el.querySelector(".num").textContent = `${i + 1}컷`; });
+    $("addCut").disabled = cutsEl.children.length >= 10;
+  }
+  function addCut(narration = "", caption = "", hint = "") {
+    if (cutsEl.children.length >= 10) return;
+    const node = tpl.content.firstElementChild.cloneNode(true);
+    node.querySelector(".narration").value = narration;
+    node.querySelector(".caption").value = caption;
+    node.querySelector(".hint").value = hint;
+    node.querySelector(".remove").addEventListener("click", () => {
+      if (cutsEl.children.length > 1) { node.remove(); renumber(); }
+    });
+    cutsEl.appendChild(node);
+    renumber();
+  }
+  function loadSample() {
+    $("title").value = SAMPLE.title;
+    cutsEl.innerHTML = "";
+    SAMPLE.cuts.forEach(([n, c]) => addCut(n, c));
+  }
+  function collect() {
+    const cuts = [...cutsEl.children].map((el) => ({
+      narration: el.querySelector(".narration").value.trim(),
+      caption: el.querySelector(".caption").value.trim(),
+      image_hint: el.querySelector(".hint").value.trim(),
+    }));
+    const problems = [];
+    const title = $("title").value.trim();
+    if (!title) problems.push("영상 제목을 입력해 주세요.");
+    cuts.forEach((c, i) => {
+      if (!c.narration) problems.push(`${i + 1}컷 나레이션이 비어 있어요.`);
+      if (!c.caption) problems.push(`${i + 1}컷 자막이 비어 있어요.`);
+    });
+    return {problems, body: {title, speed: parseFloat($("speed").value), cuts}};
+  }
+
+  function show(id, on) { $(id).classList.toggle("hidden", !on); }
+  function render(job) {
+    $("stageLabel").textContent = job.stage_label;
+    $("pct").textContent = `${job.progress}%`;
+    $("bar").style.width = `${job.progress}%`;
+    $("thumbs").innerHTML = job.images.map((img) =>
+      `<figure><img src="${encodeURI(img.url)}" alt="${img.index}컷 이미지"><figcaption>${img.index}컷${img.fallback ? " · 대체 이미지" : ""}</figcaption></figure>`
+    ).join("");
+    $("log").textContent = job.messages.join("\n");
+    $("log").scrollTop = $("log").scrollHeight;
+    $("jobError").textContent = job.error ? `오류: ${job.error}` : "";
+    if (job.stage === "done" && job.video_url) {
+      show("resultCard", true);
+      const video = $("video");
+      if (!video.src.endsWith(job.video_url)) video.src = job.video_url;
+      $("download").href = `${job.video_url}?download=true`;
+      const passed = job.qc && job.qc.passed;
+      $("qcBadge").textContent = passed ? "품질 검사 통과" : "품질 검사 미통과";
+      $("qcBadge").className = `badge ${passed ? "ok" : "bad"}`;
+      $("jobId").textContent = job.job_id ? `job: ${job.job_id}` : "";
+      $("qcList").innerHTML = (job.qc ? job.qc.checks : []).map((c) => `<li>${c.passed ? "✅" : "❌"} ${c.name}</li>`).join("");
+      $("cost").textContent = job.qc && job.qc.cost_usd != null ? `ElevenLabs 예상 비용: $${job.qc.cost_usd}` : "";
+    }
+  }
+  async function poll(webId) {
+    clearTimeout(pollTimer);
+    try {
+      const res = await fetch(`/api/jobs/${webId}`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const job = await res.json();
+      render(job);
+      if (job.stage === "done" || job.stage === "failed") {
+        $("submit").disabled = false;
+        loadHistory();
+        return;
+      }
+    } catch (err) {
+      $("jobError").textContent = `상태 조회 실패: ${err.message} (다시 시도 중)`;
+    }
+    pollTimer = setTimeout(() => poll(webId), 2000);
+  }
+  async function loadHistory() {
+    try {
+      const jobs = await (await fetch("/api/jobs")).json();
+      $("history").innerHTML = jobs.length ? jobs.map((j) =>
+        `<div>${j.created_at.replace("T", " ")} · <strong>${escapeHtml(j.title)}</strong> · ${j.stage_label}` +
+        (j.video_url ? ` · <a href="${j.video_url}" target="_blank" rel="noopener">영상 보기</a>` : "") + "</div>"
+      ).join("") : "아직 없어요.";
+    } catch { /* history is optional */ }
+  }
+  function escapeHtml(s) { return s.replace(/[&<>"']/g, (ch) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch])); }
+
+  $("addCut").addEventListener("click", () => addCut());
+  $("loadSample").addEventListener("click", loadSample);
+  $("again").addEventListener("click", () => {
+    show("resultCard", false); show("progressCard", false);
+    $("video").removeAttribute("src");
+    window.scrollTo({top: 0, behavior: "smooth"});
+  });
+  $("form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const {problems, body} = collect();
+    $("formError").textContent = problems.join("\n");
+    if (problems.length) return;
+    $("submit").disabled = true;
+    try {
+      const res = await fetch("/api/jobs", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+      const data = await res.json();
+      if (!res.ok) {
+        const detail = Array.isArray(data.detail) ? data.detail.map((d) => `${d.loc.slice(1).join(".")}: ${d.msg}`).join("\n") : data.detail;
+        throw new Error(detail || `HTTP ${res.status}`);
+      }
+      show("resultCard", false); show("progressCard", true);
+      render(data);
+      $("progressCard").scrollIntoView({behavior: "smooth"});
+      poll(data.web_id);
+    } catch (err) {
+      $("formError").textContent = `요청 실패: ${err.message}`;
+      $("submit").disabled = false;
+    }
+  });
+
+  addCut(); addCut(); addCut();
+  loadHistory();
+})();
+</script>
+</body>
+</html>

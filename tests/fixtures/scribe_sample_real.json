@@ -1,0 +1,800 @@
+{
+  "language_code": "kor",
+  "language_probability": 1.0,
+  "text": "배고픈 게 아니라 목마른 거라고요? 뱃살 로그아웃 2편, 물과 간식 루틴 시작합니다. 식사 30분 전에 물 한 잔, 포만감은 올라가고 과식은 자연스럽게 줄어듭니다. 오후만 되면 당기는 달콤한 간식, 과자 대신 사과나 방울토마토로 바꿔보세요. 야식 생각나는 밤에는 스마트폰 끄고 일찍 눕기. 잠만 잘 자도 식욕 호르몬이 안정돼요. 거창한 작심삼일 대신 작은 습관 하나부터. 오늘도 뱃살 로그아웃 성공해 볼까요?",
+  "words": [
+    {
+      "text": "배고픈",
+      "start": 0.12,
+      "end": 0.4,
+      "type": "word",
+      "logprob": -0.0001565086228462557
+    },
+    {
+      "text": " ",
+      "start": 0.4,
+      "end": 0.46,
+      "type": "spacing",
+      "logprob": -0.00038521020906046033
+    },
+    {
+      "text": "게",
+      "start": 0.46,
+      "end": 0.5,
+      "type": "word",
+      "logprob": -0.00038521020906046033
+    },
+    {
+      "text": " ",
+      "start": 0.5,
+      "end": 0.54,
+      "type": "spacing",
+      "logprob": -1.3351351299206726e-05
+    },
+    {
+      "text": "아니라",
+      "start": 0.54,
+      "end": 0.82,
+      "type": "word",
+      "logprob": -1.3351351299206726e-05
+    },
+    {
+      "text": " ",
+      "start": 0.82,
+      "end": 0.94,
+      "type": "spacing",
+      "logprob": -0.0002172949316445738
+    },
+    {
+      "text": "목마른",
+      "start": 0.94,
+      "end": 1.2,
+      "type": "word",
+      "logprob": -0.0033710515175092346
+    },
+    {
+      "text": " ",
+      "start": 1.2,
+      "end": 1.28,
+      "type": "spacing",
+      "logprob": -0.20337313413619995
+    },
+    {
+      "text": "거라고요?",
+      "start": 1.28,
+      "end": 1.6,
+      "type": "word",
+      "logprob": -0.12205096321813472
+    },
+    {
+      "text": " ",
+      "start": 1.6,
+      "end": 1.6,
+      "type": "spacing",
+      "logprob": -0.0004984090337529778
+    },
+    {
+      "text": "뱃살",
+      "start": 2.62,
+      "end": 2.88,
+      "type": "word",
+      "logprob": -0.00026130551668757107
+    },
+    {
+      "text": " ",
+      "start": 2.88,
+      "end": 2.96,
+      "type": "spacing",
+      "logprob": -0.0008504349971190095
+    },
+    {
+      "text": "로그아웃",
+      "start": 2.96,
+      "end": 3.36,
+      "type": "word",
+      "logprob": -0.0006635631298195221
+    },
+    {
+      "text": " ",
+      "start": 3.36,
+      "end": 3.44,
+      "type": "spacing",
+      "logprob": -0.000277123210253194
+    },
+    {
+      "text": "2편,",
+      "start": 3.44,
+      "end": 3.78,
+      "type": "word",
+      "logprob": -0.054412288722232915
+    },
+    {
+      "text": " ",
+      "start": 3.78,
+      "end": 4.16,
+      "type": "spacing",
+      "logprob": -9.285972191719338e-05
+    },
+    {
+      "text": "물과",
+      "start": 4.22,
+      "end": 4.48,
+      "type": "word",
+      "logprob": -4.9052458507503616e-05
+    },
+    {
+      "text": " ",
+      "start": 4.48,
+      "end": 4.64,
+      "type": "spacing",
+      "logprob": -1.0609570381348021e-05
+    },
+    {
+      "text": "간식",
+      "start": 4.64,
+      "end": 4.82,
+      "type": "word",
+      "logprob": -9.357884664495941e-06
+    },
+    {
+      "text": " ",
+      "start": 4.82,
+      "end": 4.9,
+      "type": "spacing",
+      "logprob": -0.0005901502445340157
+    },
+    {
+      "text": "루틴",
+      "start": 4.9,
+      "end": 5.14,
+      "type": "word",
+      "logprob": -0.00046051024401094764
+    },
+    {
+      "text": " ",
+      "start": 5.14,
+      "end": 5.2,
+      "type": "spacing",
+      "logprob": -0.00020239688456058502
+    },
+    {
+      "text": "시작합니다.",
+      "start": 5.2,
+      "end": 5.7,
+      "type": "word",
+      "logprob": -7.231345413553451e-05
+    },
+    {
+      "text": " ",
+      "start": 5.7,
+      "end": 6.66,
+      "type": "spacing",
+      "logprob": -2.8490614567999728e-05
+    },
+    {
+      "text": "식사",
+      "start": 6.66,
+      "end": 6.86,
+      "type": "word",
+      "logprob": -1.8179198377765715e-05
+    },
+    {
+      "text": " ",
+      "start": 6.86,
+      "end": 6.92,
+      "type": "spacing",
+      "logprob": -2.0265558760002023e-06
+    },
+    {
+      "text": "30분",
+      "start": 6.92,
+      "end": 7.36,
+      "type": "word",
+      "logprob": -1.5417492212084955e-05
+    },
+    {
+      "text": " ",
+      "start": 7.36,
+      "end": 7.46,
+      "type": "spacing",
+      "logprob": -4.756337511935271e-05
+    },
+    {
+      "text": "전에",
+      "start": 7.48,
+      "end": 7.62,
+      "type": "word",
+      "logprob": -4.756337511935271e-05
+    },
+    {
+      "text": " ",
+      "start": 7.62,
+      "end": 7.72,
+      "type": "spacing",
+      "logprob": -1.2636104656849056e-05
+    },
+    {
+      "text": "물",
+      "start": 7.72,
+      "end": 7.76,
+      "type": "word",
+      "logprob": -1.2636104656849056e-05
+    },
+    {
+      "text": " ",
+      "start": 7.76,
+      "end": 7.82,
+      "type": "spacing",
+      "logprob": -0.00036507140612229705
+    },
+    {
+      "text": "한",
+      "start": 7.82,
+      "end": 7.9,
+      "type": "word",
+      "logprob": -0.00036507140612229705
+    },
+    {
+      "text": " ",
+      "start": 7.9,
+      "end": 8.02,
+      "type": "spacing",
+      "logprob": -0.012581382878124714
+    },
+    {
+      "text": "잔,",
+      "start": 8.14,
+      "end": 8.18,
+      "type": "word",
+      "logprob": -0.24375303322449327
+    },
+    {
+      "text": " ",
+      "start": 8.18,
+      "end": 8.74,
+      "type": "spacing",
+      "logprob": -0.000676998752169311
+    },
+    {
+      "text": "포만감은",
+      "start": 8.74,
+      "end": 9.18,
+      "type": "word",
+      "logprob": -0.00021320598978036287
+    },
+    {
+      "text": " ",
+      "start": 9.18,
+      "end": 9.26,
+      "type": "spacing",
+      "logprob": -1.8000440832111053e-05
+    },
+    {
+      "text": "올라가고",
+      "start": 9.26,
+      "end": 9.76,
+      "type": "word",
+      "logprob": -1.1593012573030137e-05
+    },
+    {
+      "text": " ",
+      "start": 9.76,
+      "end": 9.86,
+      "type": "spacing",
+      "logprob": -0.0017423938261345029
+    },
+    {
+      "text": "과식은",
+      "start": 9.86,
+      "end": 10.16,
+      "type": "word",
+      "logprob": -0.0005985596653014605
+    },
+    {
+      "text": " ",
+      "start": 10.16,
+      "end": 10.26,
+      "type": "spacing",
+      "logprob": -2.4676019165781327e-05
+    },
+    {
+      "text": "자연스럽게",
+      "start": 10.26,
+      "end": 10.8,
+      "type": "word",
+      "logprob": -6.749209724148386e-05
+    },
+    {
+      "text": " ",
+      "start": 10.8,
+      "end": 10.9,
+      "type": "spacing",
+      "logprob": -1.5616295058862306e-05
+    },
+    {
+      "text": "줄어듭니다.",
+      "start": 10.9,
+      "end": 11.4,
+      "type": "word",
+      "logprob": -0.00015028313165051563
+    },
+    {
+      "text": " ",
+      "start": 11.4,
+      "end": 12.24,
+      "type": "spacing",
+      "logprob": -0.00019500737835187465
+    },
+    {
+      "text": "오후만",
+      "start": 12.24,
+      "end": 12.54,
+      "type": "word",
+      "logprob": -0.00013254804071038961
+    },
+    {
+      "text": " ",
+      "start": 12.54,
+      "end": 12.62,
+      "type": "spacing",
+      "logprob": -4.9828242481453344e-05
+    },
+    {
+      "text": "되면",
+      "start": 12.62,
+      "end": 12.88,
+      "type": "word",
+      "logprob": -4.9828242481453344e-05
+    },
+    {
+      "text": " ",
+      "start": 12.88,
+      "end": 13.06,
+      "type": "spacing",
+      "logprob": -8.654219709569588e-05
+    },
+    {
+      "text": "당기는",
+      "start": 13.06,
+      "end": 13.34,
+      "type": "word",
+      "logprob": -0.000173154493192366
+    },
+    {
+      "text": " ",
+      "start": 13.34,
+      "end": 13.48,
+      "type": "spacing",
+      "logprob": -1.6689160474925302e-05
+    },
+    {
+      "text": "달콤한",
+      "start": 13.48,
+      "end": 13.8,
+      "type": "word",
+      "logprob": -0.00011879290203372268
+    },
+    {
+      "text": " ",
+      "start": 13.8,
+      "end": 13.96,
+      "type": "spacing",
+      "logprob": -1.2278481335670222e-05
+    },
+    {
+      "text": "간식,",
+      "start": 13.96,
+      "end": 14.16,
+      "type": "word",
+      "logprob": -0.007088656800988247
+    },
+    {
+      "text": " ",
+      "start": 14.16,
+      "end": 14.48,
+      "type": "spacing",
+      "logprob": -1.5139465176616795e-05
+    },
+    {
+      "text": "과자",
+      "start": 14.48,
+      "end": 14.7,
+      "type": "word",
+      "logprob": -1.8060040019918233e-05
+    },
+    {
+      "text": " ",
+      "start": 14.7,
+      "end": 14.78,
+      "type": "spacing",
+      "logprob": -2.1576648578047752e-05
+    },
+    {
+      "text": "대신",
+      "start": 14.8,
+      "end": 15.04,
+      "type": "word",
+      "logprob": -2.1576648578047752e-05
+    },
+    {
+      "text": " ",
+      "start": 15.04,
+      "end": 15.16,
+      "type": "spacing",
+      "logprob": -5.602820692729438e-06
+    },
+    {
+      "text": "사과나",
+      "start": 15.16,
+      "end": 15.52,
+      "type": "word",
+      "logprob": -2.5231976451323135e-05
+    },
+    {
+      "text": " ",
+      "start": 15.52,
+      "end": 15.64,
+      "type": "spacing",
+      "logprob": -4.2676016164477915e-05
+    },
+    {
+      "text": "방울토마토로",
+      "start": 15.64,
+      "end": 16.26,
+      "type": "word",
+      "logprob": -0.0007358610308377441
+    },
+    {
+      "text": " ",
+      "start": 16.26,
+      "end": 16.34,
+      "type": "spacing",
+      "logprob": -0.0001879753835964948
+    },
+    {
+      "text": "바꿔보세요.",
+      "start": 16.34,
+      "end": 16.88,
+      "type": "word",
+      "logprob": -0.00032805792674632056
+    },
+    {
+      "text": " ",
+      "start": 16.88,
+      "end": 17.56,
+      "type": "spacing",
+      "logprob": -4.31528314948082e-05
+    },
+    {
+      "text": "야식",
+      "start": 17.56,
+      "end": 17.72,
+      "type": "word",
+      "logprob": -2.8013676001137355e-05
+    },
+    {
+      "text": " ",
+      "start": 17.72,
+      "end": 17.82,
+      "type": "spacing",
+      "logprob": -3.659658250398934e-05
+    },
+    {
+      "text": "생각나는",
+      "start": 17.82,
+      "end": 18.22,
+      "type": "word",
+      "logprob": -0.004390439615235664
+    },
+    {
+      "text": " ",
+      "start": 18.22,
+      "end": 18.32,
+      "type": "spacing",
+      "logprob": -4.851700214203447e-05
+    },
+    {
+      "text": "밤에는",
+      "start": 18.32,
+      "end": 18.74,
+      "type": "word",
+      "logprob": -2.2927493167420227e-05
+    },
+    {
+      "text": " ",
+      "start": 18.74,
+      "end": 18.8,
+      "type": "spacing",
+      "logprob": -0.00015078838623594493
+    },
+    {
+      "text": "스마트폰",
+      "start": 18.8,
+      "end": 19.26,
+      "type": "word",
+      "logprob": -0.000146020687679993
+    },
+    {
+      "text": " ",
+      "start": 19.26,
+      "end": 19.34,
+      "type": "spacing",
+      "logprob": -2.0861407392658293e-05
+    },
+    {
+      "text": "끄고",
+      "start": 19.34,
+      "end": 19.5,
+      "type": "word",
+      "logprob": -4.4940022348782804e-05
+    },
+    {
+      "text": " ",
+      "start": 19.5,
+      "end": 19.6,
+      "type": "spacing",
+      "logprob": -1.0847986231965479e-05
+    },
+    {
+      "text": "일찍",
+      "start": 19.6,
+      "end": 19.82,
+      "type": "word",
+      "logprob": -0.00012014977210128563
+    },
+    {
+      "text": " ",
+      "start": 19.82,
+      "end": 19.9,
+      "type": "spacing",
+      "logprob": -3.099436753473128e-06
+    },
+    {
+      "text": "눕기.",
+      "start": 19.9,
+      "end": 20.2,
+      "type": "word",
+      "logprob": -0.0015877876121521695
+    },
+    {
+      "text": " ",
+      "start": 20.2,
+      "end": 20.88,
+      "type": "spacing",
+      "logprob": -0.00014995403762441128
+    },
+    {
+      "text": "잠만",
+      "start": 20.88,
+      "end": 21.1,
+      "type": "word",
+      "logprob": -8.040101192818838e-05
+    },
+    {
+      "text": " ",
+      "start": 21.1,
+      "end": 21.26,
+      "type": "spacing",
+      "logprob": -5.8412379075889476e-06
+    },
+    {
+      "text": "잘",
+      "start": 21.26,
+      "end": 21.3,
+      "type": "word",
+      "logprob": -5.8412379075889476e-06
+    },
+    {
+      "text": " ",
+      "start": 21.3,
+      "end": 21.4,
+      "type": "spacing",
+      "logprob": -0.0003947432560380548
+    },
+    {
+      "text": "자도",
+      "start": 21.4,
+      "end": 21.62,
+      "type": "word",
+      "logprob": -0.00020643145217036363
+    },
+    {
+      "text": " ",
+      "start": 21.62,
+      "end": 21.74,
+      "type": "spacing",
+      "logprob": -8.844937838148326e-05
+    },
+    {
+      "text": "식욕",
+      "start": 21.74,
+      "end": 21.92,
+      "type": "word",
+      "logprob": -0.000850739968882408
+    },
+    {
+      "text": " ",
+      "start": 21.92,
+      "end": 22.0,
+      "type": "spacing",
+      "logprob": -0.00042882305569946766
+    },
+    {
+      "text": "호르몬이",
+      "start": 22.0,
+      "end": 22.32,
+      "type": "word",
+      "logprob": -0.0001863532902461884
+    },
+    {
+      "text": " ",
+      "start": 22.32,
+      "end": 22.44,
+      "type": "spacing",
+      "logprob": -9.035655966727063e-05
+    },
+    {
+      "text": "안정돼요.",
+      "start": 22.44,
+      "end": 22.92,
+      "type": "word",
+      "logprob": -0.00045020830843895966
+    },
+    {
+      "text": " ",
+      "start": 22.92,
+      "end": 23.56,
+      "type": "spacing",
+      "logprob": -4.577531944960356e-05
+    },
+    {
+      "text": "거창한",
+      "start": 23.56,
+      "end": 23.86,
+      "type": "word",
+      "logprob": -4.362908615955045e-05
+    },
+    {
+      "text": " ",
+      "start": 23.86,
+      "end": 24.02,
+      "type": "spacing",
+      "logprob": -0.0002406545972917229
+    },
+    {
+      "text": "작심삼일",
+      "start": 24.02,
+      "end": 24.44,
+      "type": "word",
+      "logprob": -0.0019004987561856979
+    },
+    {
+      "text": " ",
+      "start": 24.44,
+      "end": 24.56,
+      "type": "spacing",
+      "logprob": -3.659658250398934e-05
+    },
+    {
+      "text": "대신",
+      "start": 24.56,
+      "end": 24.86,
+      "type": "word",
+      "logprob": -3.659658250398934e-05
+    },
+    {
+      "text": " ",
+      "start": 24.86,
+      "end": 25.02,
+      "type": "spacing",
+      "logprob": -0.00021455370006151497
+    },
+    {
+      "text": "작은",
+      "start": 25.02,
+      "end": 25.2,
+      "type": "word",
+      "logprob": -0.00021455370006151497
+    },
+    {
+      "text": " ",
+      "start": 25.2,
+      "end": 25.28,
+      "type": "spacing",
+      "logprob": -3.325883881188929e-05
+    },
+    {
+      "text": "습관",
+      "start": 25.28,
+      "end": 25.48,
+      "type": "word",
+      "logprob": -2.1040143565187464e-05
+    },
+    {
+      "text": " ",
+      "start": 25.48,
+      "end": 25.54,
+      "type": "spacing",
+      "logprob": -1.2993727978027891e-05
+    },
+    {
+      "text": "하나부터.",
+      "start": 25.54,
+      "end": 25.96,
+      "type": "word",
+      "logprob": -0.006072714803667623
+    },
+    {
+      "text": " ",
+      "start": 25.96,
+      "end": 25.96,
+      "type": "spacing",
+      "logprob": -4.7801782784517854e-05
+    },
+    {
+      "text": "오늘도",
+      "start": 26.96,
+      "end": 27.28,
+      "type": "word",
+      "logprob": -4.7801782784517854e-05
+    },
+    {
+      "text": " ",
+      "start": 27.28,
+      "end": 27.4,
+      "type": "spacing",
+      "logprob": -8.344646857949556e-07
+    },
+    {
+      "text": "뱃살",
+      "start": 27.4,
+      "end": 27.66,
+      "type": "word",
+      "logprob": -8.666011490277015e-05
+    },
+    {
+      "text": " ",
+      "start": 27.66,
+      "end": 27.74,
+      "type": "spacing",
+      "logprob": -0.000382707774406299
+    },
+    {
+      "text": "로그아웃",
+      "start": 27.76,
+      "end": 28.12,
+      "type": "word",
+      "logprob": -0.00021933739026280819
+    },
+    {
+      "text": " ",
+      "start": 28.12,
+      "end": 28.24,
+      "type": "spacing",
+      "logprob": -0.0002466136065777391
+    },
+    {
+      "text": "성공해",
+      "start": 28.24,
+      "end": 28.48,
+      "type": "word",
+      "logprob": -0.00017084631023559874
+    },
+    {
+      "text": " ",
+      "start": 28.48,
+      "end": 28.58,
+      "type": "spacing",
+      "logprob": -0.006086149252951145
+    },
+    {
+      "text": "볼까요?",
+      "start": 28.58,
+      "end": 28.92,
+      "type": "word",
+      "logprob": -0.001530090524965999
+    }
+  ],
+  "transcription_id": "wkUrCqMcgOKatL3Dw1kS",
+  "audio_duration_secs": 29.257125
+}

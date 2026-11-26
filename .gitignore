@@ -1,0 +1,15 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+jobs/
+output/
+remotion/node_modules/
+remotion/public/jobs/
+remotion/out/
+.omc/state/
+
+# generated artifacts (per-job outputs)
+/*.mp4
+emoticon/generated/
